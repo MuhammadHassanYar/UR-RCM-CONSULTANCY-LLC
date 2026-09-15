@@ -51,7 +51,10 @@ export const COMPANY_INFO = {
     country: 'United States',
     full: '5900 BALCONES DRIVE STE 11101, AUSTIN, TX 78731, United States',
   },
-  phone: '(512) 890-3412',
+  phone: '+1 281 953 2374',
+  phoneRaw: '+12819532374',
+  whatsapp: '+1 281 953 2374',
+  whatsappUrl: 'https://wa.me/12819532374?text=Hello%20UR%20RCM%20Consultancy%2C%20I%20would%20like%20to%20inquire%20about%20your%20medical%20billing%20and%20revenue%20cycle%20services.',
   email: 'info@urrcmconsultancy.com',
   hours: 'Monday – Friday: 8:00 AM – 6:00 PM CST',
   copyrightYear: 2026,
@@ -819,6 +822,6 @@ export const MASTER_FAQS = [
   {
     category: 'Contact & Location',
     question: 'Where is UR RCM CONSULTANCY LLC located and how can we contact you?',
-    answer: 'UR RCM CONSULTANCY LLC is headquartered at 5900 BALCONES DRIVE STE 11101, AUSTIN, TX 78731, United States. You can reach our team via phone at (512) 890-3412 or by emailing info@urrcmconsultancy.com.',
+    answer: 'UR RCM CONSULTANCY LLC is headquartered at 5900 BALCONES DRIVE STE 11101, AUSTIN, TX 78731, United States. You can reach our team via phone at +1 281 953 2374 or by emailing info@urrcmconsultancy.com.',
   },
 ];

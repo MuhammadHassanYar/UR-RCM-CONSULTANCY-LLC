@@ -184,7 +184,7 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="(512) 555-0192"
+                      placeholder="+1 281 953 2374"
                       className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0066CC] focus:border-[#0066CC]"
                     />
                   </div>

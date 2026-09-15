@@ -4,6 +4,7 @@ import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ConsultationProvider } from '@/components/ConsultationContext';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -62,6 +63,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-grow w-full max-w-full min-w-0">{children}</main>
             <Footer />
+            <WhatsAppButton />
           </div>
         </ConsultationProvider>
       </body>

@@ -173,11 +173,11 @@ export function HeroSection() {
             {/* Micro-Contact Line */}
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-400">
               <a
-                href={`tel:${COMPANY_INFO.phone.replace(/[^0-9]/g, '')}`}
+                href={`tel:${COMPANY_INFO.phoneRaw || '+12819532374'}`}
                 className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[#00A859]" />
-                <span>Call Austin Team: <strong className="text-white">{COMPANY_INFO.phone}</strong></span>
+                <span>Call Direct Support: <strong className="text-white">{COMPANY_INFO.phone}</strong></span>
               </a>
               <span className="text-slate-600">•</span>
               <span>Mon–Fri 8:00 AM – 6:00 PM CST</span>

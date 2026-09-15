@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Clock, Shield, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, MessageCircle, Mail, Clock, Shield, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { COMPANY_INFO, SERVICES_LIST } from '@/lib/siteData';
 import { useConsultation } from './ConsultationContext';
@@ -134,8 +134,19 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0066CC] shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-white transition-colors font-medium">
+                <a href={`tel:${COMPANY_INFO.phoneRaw || '+12819532374'}`} className="hover:text-white transition-colors font-medium">
                   {COMPANY_INFO.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0 fill-current" />
+                <a
+                  href={COMPANY_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors font-medium"
+                >
+                  WhatsApp: {COMPANY_INFO.whatsapp}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">

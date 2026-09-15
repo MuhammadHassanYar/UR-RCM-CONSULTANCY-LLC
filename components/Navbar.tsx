@@ -23,6 +23,7 @@ import {
   MapPin,
   Mail,
   ShieldCheck,
+  MessageCircle,
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { COMPANY_INFO, SERVICES_LIST } from '@/lib/siteData';
@@ -112,13 +113,25 @@ export function Navbar() {
           </div>
           <div className="flex items-center gap-4">
             <a
-              href={`tel:${COMPANY_INFO.phone}`}
+              href={`tel:${COMPANY_INFO.phoneRaw || '+12819532374'}`}
               className={`flex items-center gap-1.5 font-semibold transition-colors ${
                 isDarkNav ? 'text-slate-200 hover:text-white' : 'text-slate-700 hover:text-[#0066CC]'
               }`}
             >
               <Phone className="w-3.5 h-3.5 text-[#00A859]" />
               {COMPANY_INFO.phone}
+            </a>
+            <span className={isDarkNav ? 'text-slate-700' : 'text-slate-300'}>|</span>
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center gap-1.5 font-semibold transition-colors ${
+                isDarkNav ? 'text-emerald-300 hover:text-white' : 'text-emerald-700 hover:text-emerald-900'
+              }`}
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-[#25D366] fill-current" />
+              <span>WhatsApp</span>
             </a>
             <span className={isDarkNav ? 'text-slate-700' : 'text-slate-300'}>|</span>
             <span className="text-[#00A859] bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold text-[10px] uppercase tracking-wider border border-emerald-500/20">
@@ -447,13 +460,25 @@ export function Navbar() {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
-                href={`tel:${COMPANY_INFO.phone}`}
+                href={`tel:${COMPANY_INFO.phoneRaw || '+12819532374'}`}
                 className={`flex items-center gap-1.5 font-semibold transition-colors ${
                   isDarkNav ? 'text-slate-200 hover:text-white' : 'text-slate-800 hover:text-[#0066CC]'
                 }`}
               >
                 <Phone className="w-3.5 h-3.5 text-[#0066CC]" />
                 <span>{COMPANY_INFO.phone}</span>
+              </a>
+
+              <a
+                href={COMPANY_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1.5 font-semibold transition-colors ${
+                  isDarkNav ? 'text-emerald-300 hover:text-white' : 'text-emerald-700 hover:text-[#00A859]'
+                }`}
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#25D366] fill-current" />
+                <span>WhatsApp</span>
               </a>
 
               <a

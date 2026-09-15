@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import {
   MapPin,
   Phone,
+  MessageCircle,
   Mail,
   Clock,
   Send,
@@ -112,12 +113,36 @@ export default function ContactPage() {
                   <div className="space-y-1 min-w-0 flex-1">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Direct Phone</div>
                     <a
-                      href={`tel:${COMPANY_INFO.phone}`}
+                      href={`tel:${COMPANY_INFO.phoneRaw || '+12819532374'}`}
                       className="text-base font-bold text-slate-900 hover:text-[#0066CC] transition-colors block"
                     >
                       {COMPANY_INFO.phone}
                     </a>
                     <div className="text-xs text-slate-500">Dedicated Practice Support Line</div>
+                  </div>
+                </div>
+
+                {/* WhatsApp */}
+                <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-4 min-w-0 max-w-full">
+                  <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <MessageCircle className="w-5 h-5 fill-current" />
+                  </div>
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                      <span>WhatsApp Direct</span>
+                      <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+                    </div>
+                    <a
+                      href={COMPANY_INFO.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base font-bold text-slate-900 hover:text-[#00A859] transition-colors block"
+                    >
+                      {COMPANY_INFO.whatsapp}
+                    </a>
+                    <div className="text-xs text-slate-600">
+                      Direct messaging for fast practice support & audits
+                    </div>
                   </div>
                 </div>
 
@@ -263,7 +288,7 @@ export default function ContactPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="(512) 555-0199"
+                        placeholder="+1 281 953 2374"
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0066CC]"
                       />
                     </div>
