@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Building2, User, Mail, Phone, Calendar, ArrowRight, Shield, Clock } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST } from '@/lib/siteData';
+import { SmsConsentCheckbox } from './SmsConsentCheckbox';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -19,6 +20,8 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
   const [specialty, setSpecialty] = useState('');
   const [billingVolume, setBillingVolume] = useState('Under $100k / mo');
   const [message, setMessage] = useState('');
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [submittedSmsConsent, setSubmittedSmsConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [refCode, setRefCode] = useState('');
@@ -29,8 +32,22 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
     e.preventDefault();
     setIsSubmitting(true);
 
+    const submissionPayload = {
+      fullName,
+      practiceName,
+      email,
+      phone,
+      service,
+      specialty,
+      billingVolume,
+      message,
+      smsConsent: Boolean(smsConsent),
+      smsConsentTimestamp: smsConsent ? new Date().toISOString() : null,
+    };
+
     // Simulate clean submission
     setTimeout(() => {
+      setSubmittedSmsConsent(submissionPayload.smsConsent);
       setIsSubmitting(false);
       setIsSuccess(true);
       setRefCode(`UR-RCM-${Math.floor(1000 + Math.random() * 9000)}`);
@@ -44,6 +61,8 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
     setEmail('');
     setPhone('');
     setMessage('');
+    setSmsConsent(false);
+    setSubmittedSmsConsent(false);
     onClose();
   };
 
@@ -95,6 +114,14 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
                 <p>1. An RCM practice specialist from our Austin, TX office will review your details.</p>
                 <p>2. We will contact you at <span className="font-medium text-slate-900">{email}</span> within 1 business day.</p>
                 <p>3. We will prepare an initial workflow discussion tailored to <span className="font-medium text-slate-900">{practiceName || 'your healthcare organization'}</span>.</p>
+                <p className="pt-1 border-t border-slate-200 text-[11px] text-slate-600">
+                  SMS Messaging Preference:{' '}
+                  <span className="font-semibold text-slate-900">
+                    {submittedSmsConsent
+                      ? 'Opted in (reply STOP anytime to opt out)'
+                      : 'Not opted in'}
+                  </span>
+                </p>
               </div>
 
               <div className="pt-3">
@@ -246,6 +273,14 @@ export function ConsultationModal({ isOpen, onClose, defaultService = '' }: Cons
                   className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0066CC] focus:border-[#0066CC]"
                 />
               </div>
+
+              {/* Optional SMS Consent */}
+              <SmsConsentCheckbox
+                id="consult-sms-consent"
+                checked={smsConsent}
+                onChange={setSmsConsent}
+                onLinkClick={onClose}
+              />
 
               {/* Action Buttons */}
               <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 border-t border-slate-100">

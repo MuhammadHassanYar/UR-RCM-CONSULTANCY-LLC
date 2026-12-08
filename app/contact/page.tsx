@@ -15,6 +15,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST, SPECIALTIES_LIST } from '@/lib/siteData';
+import { SmsConsentCheckbox } from '@/components/SmsConsentCheckbox';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -26,15 +27,31 @@ export default function ContactPage() {
     serviceInterest: '',
     practiceSize: '1-3 Providers',
     message: '',
+    smsConsent: false,
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submittedRecord, setSubmittedRecord] = useState<{
+    smsConsent: boolean;
+    smsConsentTimestamp: string | null;
+  } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    const payload = {
+      ...formData,
+      smsConsent: Boolean(formData.smsConsent),
+      smsConsentTimestamp: formData.smsConsent ? new Date().toISOString() : null,
+    };
+
     setTimeout(() => {
+      setSubmittedRecord({
+        smsConsent: payload.smsConsent,
+        smsConsentTimestamp: payload.smsConsentTimestamp,
+      });
       setIsSubmitting(false);
       setSubmitted(true);
     }, 900);
@@ -197,11 +214,20 @@ export default function ContactPage() {
                   <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                     We have received your practice inquiry for <strong>{formData.practiceName || formData.name}</strong>. An advisor from UR RCM CONSULTANCY LLC will review your requirements and reach out within 24 business hours.
                   </p>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                    SMS Messaging Preference:{' '}
+                    <strong className="text-slate-700">
+                      {submittedRecord?.smsConsent
+                        ? 'Opted in (reply STOP anytime to opt out)'
+                        : 'Not opted in (you will not receive SMS messages)'}
+                    </strong>
+                  </p>
                   <div className="pt-4">
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
+                        setSubmittedRecord(null);
                         setFormData({
                           name: '',
                           practiceName: '',
@@ -211,6 +237,7 @@ export default function ContactPage() {
                           serviceInterest: '',
                           practiceSize: '1-3 Providers',
                           message: '',
+                          smsConsent: false,
                         });
                       }}
                       className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
@@ -364,6 +391,12 @@ export default function ContactPage() {
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0066CC]"
                     />
                   </div>
+
+                  <SmsConsentCheckbox
+                    id="contact-sms-consent"
+                    checked={formData.smsConsent}
+                    onChange={(checked) => setFormData({ ...formData, smsConsent: checked })}
+                  />
 
                   <button
                     type="submit"

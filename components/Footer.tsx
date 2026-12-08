@@ -174,7 +174,11 @@ export function Footer() {
             </Link>
             <span className="text-slate-700">•</span>
             <Link href="/terms" className="hover:text-white transition-colors">
-              Terms & Conditions
+              Terms &amp; Conditions
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link href="/terms#sms-terms" className="hover:text-white transition-colors">
+              SMS Terms &amp; Conditions
             </Link>
             <span className="text-slate-700">•</span>
             <span className="text-slate-400">Austin, Texas, USA</span>
