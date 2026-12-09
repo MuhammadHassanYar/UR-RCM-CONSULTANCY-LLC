@@ -56,10 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${plusJakartaSans.variable} w-full max-w-full overflow-x-hidden`}>
-      <body suppressHydrationWarning className="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900 font-sans w-full max-w-full overflow-x-hidden m-0 p-0 relative">
+    <html lang="en" className={`scroll-smooth ${plusJakartaSans.variable} w-full max-w-full overflow-x-clip`}>
+      <body suppressHydrationWarning className="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900 font-sans w-full max-w-full overflow-x-clip m-0 p-0 relative">
         <ConsultationProvider>
-          <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
+          <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-clip">
             <Navbar />
             <main className="flex-grow w-full max-w-full min-w-0">{children}</main>
             <Footer />

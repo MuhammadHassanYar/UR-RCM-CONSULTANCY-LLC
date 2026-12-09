@@ -25,13 +25,13 @@ export function Logo({
       href="/"
       id="brand-logo-link"
       onClick={onClick}
-      className={`inline-flex items-center gap-3 transition-transform hover:opacity-95 select-none ${className}`}
+      className={`inline-flex items-center gap-2 sm:gap-3 shrink-0 transition-transform hover:opacity-95 select-none ${className}`}
       aria-label="UR RCM CONSULTANCY LLC Home"
     >
       {/* Dynamic 3D Spherical Mosaic Icon */}
       <svg
         viewBox="0 0 160 160"
-        className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm"
+        className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 drop-shadow-sm"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -110,13 +110,13 @@ export function Logo({
       {variant !== 'icon-only' && (
         <div className="flex flex-col text-left leading-none">
           <span
-            className="font-black tracking-tight text-lg sm:text-2xl"
+            className="font-black tracking-tight text-base sm:text-2xl whitespace-nowrap"
             style={{ color: textColor }}
           >
             UR RCM
           </span>
           <span
-            className="font-bold text-[8.5px] sm:text-[10.5px] tracking-[0.24em] sm:tracking-[0.38em] uppercase mt-0.5"
+            className="font-bold text-[8px] sm:text-[10.5px] tracking-[0.2em] sm:tracking-[0.38em] uppercase mt-0.5 whitespace-nowrap"
             style={{ color: subtextColor }}
           >
             CONSULTANCY
