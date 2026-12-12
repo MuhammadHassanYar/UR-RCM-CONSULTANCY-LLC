@@ -54,10 +54,10 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">1. Privacy Policy Overview</h2>
             <p>
-              At Pharmacare Billing Solution LLC, we are committed to protecting the privacy and security of our clients&apos; personal information. This Privacy Policy explains how we collect, use, and safeguard your personal data.
+              At {COMPANY_INFO.legalName}, we are committed to protecting the privacy, confidentiality, and security of information entrusted to us by healthcare providers, medical practices, clinical organizations, and visitors to our website. This Privacy Policy explains how we collect, use, and safeguard your personal data.
             </p>
             <p>
-              {COMPANY_INFO.legalName} (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting the privacy, confidentiality, and security of information entrusted to us by healthcare providers, medical practices, clinical organizations, and visitors to our website. Our operations are designed with strict healthcare privacy, administrative safeguards, and regulatory considerations in mind.
+              Our operations are designed with strict healthcare privacy, administrative safeguards, and regulatory considerations in mind.
             </p>
           </section>
 
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
           >
             <h2 className="text-xl font-bold text-slate-900">4. SMS Privacy and Consent</h2>
             <p>
-              Information collected through SMS consent, including phone numbers and SMS opt-in records, is used solely for communication purposes related to Pharmacare Billing Solution LLC services.
+              Information collected through SMS consent, including phone numbers and SMS opt-in records, is used solely for communication purposes related to {COMPANY_INFO.legalName} services.
             </p>
             <p className="font-bold text-slate-900">
               SMS opt-in information, consent, and phone numbers collected for SMS communication purposes will not be shared with third parties or affiliate companies for marketing purposes.
@@ -186,55 +186,39 @@ export default function PrivacyPolicyPage() {
             <p>
               For questions or concerns regarding this Privacy Policy or our data-handling practices, please contact:
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 space-y-2">
-                <div>
-                  <strong className="text-slate-900">Company:</strong> Pharmacare Billing Solution LLC
-                </div>
-                <div>
-                  <strong className="text-slate-900">Email:</strong>{' '}
-                  <a
-                    href="mailto:info@pcaresolution.com"
-                    className="text-[#0066CC] hover:underline break-all"
-                  >
-                    info@pcaresolution.com
-                  </a>
-                </div>
-                <div>
-                  <strong className="text-slate-900">Phone:</strong>{' '}
-                  <a
-                    href="tel:+12765829648"
-                    className="text-[#0066CC] hover:underline"
-                  >
-                    (276) 582-9648
-                  </a>
-                </div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 space-y-2">
+              <div>
+                <strong className="text-slate-900">Company:</strong> {COMPANY_INFO.legalName}
               </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 space-y-1.5">
-                <div className="font-bold text-slate-900">{COMPANY_INFO.legalName}</div>
-                <div>
-                  {COMPANY_INFO.address.street}, {COMPANY_INFO.address.city},{' '}
-                  {COMPANY_INFO.address.state} {COMPANY_INFO.address.zip}
-                </div>
-                <div>
-                  Phone:{' '}
-                  <a
-                    href={`tel:${COMPANY_INFO.phoneRaw}`}
-                    className="text-[#0066CC] hover:underline"
-                  >
-                    {COMPANY_INFO.phone}
-                  </a>
-                </div>
-                <div>
-                  Email:{' '}
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-[#0066CC] hover:underline break-all"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </div>
+              <div>
+                <strong className="text-slate-900">Address:</strong> {COMPANY_INFO.address.full}
+              </div>
+              <div>
+                <strong className="text-slate-900">Phone / WhatsApp:</strong>{' '}
+                <a
+                  href={`tel:${COMPANY_INFO.phoneRaw}`}
+                  className="text-[#0066CC] hover:underline font-medium"
+                >
+                  {COMPANY_INFO.whatsapp}
+                </a>
+                {' · '}
+                <a
+                  href={COMPANY_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#00A859] hover:underline font-medium"
+                >
+                  Message on WhatsApp
+                </a>
+              </div>
+              <div>
+                <strong className="text-slate-900">Email:</strong>{' '}
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="text-[#0066CC] hover:underline break-all font-medium"
+                >
+                  {COMPANY_INFO.email}
+                </a>
               </div>
             </div>
           </section>

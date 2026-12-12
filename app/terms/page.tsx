@@ -90,7 +90,7 @@ export default function TermsPage() {
               <div className="font-bold text-slate-900">{COMPANY_INFO.legalName}</div>
               <div>{COMPANY_INFO.address.street}</div>
               <div>{COMPANY_INFO.address.city}, {COMPANY_INFO.address.state} {COMPANY_INFO.address.zip}</div>
-              <div>Phone: {COMPANY_INFO.phone}</div>
+              <div>Phone / WhatsApp: {COMPANY_INFO.whatsapp}</div>
               <div>Email: {COMPANY_INFO.email}</div>
             </div>
           </section>
@@ -118,7 +118,7 @@ export default function TermsPage() {
               1. SMS Consent Communication
             </h3>
             <p>
-              Information (276) 582-9648 obtained as part of the SMS consent process will not be shared with third parties or affiliate companies for marketing purposes.
+              Information ({COMPANY_INFO.whatsapp}) obtained as part of the SMS consent process will not be shared with third parties or affiliate companies for marketing purposes.
             </p>
             <p className="font-medium text-slate-800">
               SMS opt-in or phone numbers collected for SMS communication purposes are not shared with any third party or affiliate company for marketing purposes.
@@ -130,7 +130,7 @@ export default function TermsPage() {
               2. Types of SMS Communications
             </h3>
             <p>
-              If you have consented to receive text messages from Pharmacare Billing Solution LLC, you may receive SMS messages related to the following:
+              If you have consented to receive text messages from {COMPANY_INFO.legalName}, you may receive SMS messages related to the following:
             </p>
             <ul className="list-disc pl-6 space-y-1.5 text-slate-700">
               <li>Contract signing reminders</li>
@@ -183,7 +183,7 @@ export default function TermsPage() {
               5. Opt-In Method
             </h3>
             <p>
-              You may opt in to receive SMS messages from Pharmacare Billing Solution LLC through the following method:
+              You may opt in to receive SMS messages from {COMPANY_INFO.legalName} through the following method:
             </p>
             <ul className="list-disc pl-6 space-y-1.5 text-slate-700">
               <li>

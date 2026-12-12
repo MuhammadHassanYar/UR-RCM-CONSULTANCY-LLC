@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { COMPANY_INFO } from '@/lib/siteData';
 
 interface SmsConsentCheckboxProps {
   id: string;
@@ -32,7 +33,7 @@ export function SmsConsentCheckbox({
           className="text-xs text-slate-600 leading-relaxed cursor-pointer select-none min-w-0 flex-1"
         >
           <span className="font-semibold text-slate-800 mr-1">(Optional)</span>
-          I consent to receive SMS text messages from Pharmacare Billing Solution LLC at the phone number provided. These messages may include contract signing reminders, meeting reminders, appointment reminders, follow-up messages, and billing inquiries. Message frequency may vary, up to 20 messages per week. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Consent is not a condition of purchase or receiving services.
+          I consent to receive SMS text messages from {COMPANY_INFO.legalName} at the phone number provided. These messages may include contract signing reminders, meeting reminders, appointment reminders, follow-up messages, and billing inquiries. Message frequency may vary, up to 20 messages per week. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Consent is not a condition of purchase or receiving services.
         </label>
       </div>
       <div className="pl-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
